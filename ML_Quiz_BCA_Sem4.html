@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ML Quiz — BCA Sem 4 | Vidyabharti Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --card2: #f1f5f9;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent2: #0ea5e9;
+    --accent3: #f43f5e;
+    --gold: #d97706;
+    --text: #0f172a;
+    --text-heading: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #10b981;
+    --green-bg: #d1fae5;
+    --green-border: #34d399;
+    --red: #ef4444;
+    --red-bg: #fee2e2;
+    --red-border: #f87171;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    --shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(79, 70, 229, 0.06), transparent 50%),
+      radial-gradient(circle at 85% 100%, rgba(14, 165, 233, 0.06), transparent 50%);
+    pointer-events: none;
+  }
+  .container { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  .screen { display: none; animation: fadeUp .45s cubic-bezier(.22,.68,0,1.2) both; }
+  .screen.active { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+  /* TOPBAR */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+  .topbar .brand {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--text-heading);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .topbar .college { font-size: .75rem; color: var(--muted); text-align: right; line-height: 1.4; font-weight: 500; }
+
+  /* WELCOME */
+  .welcome-hero { text-align: center; padding: 40px 0 20px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe; border-radius: 50px;
+    padding: 6px 16px; font-size: .75rem; font-weight: 600; color: var(--accent);
+    letter-spacing: .5px; text-transform: uppercase; margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-title {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 16px;
+    color: var(--text-heading);
+    letter-spacing: -0.02em;
+  }
+  .hero-sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 40px; line-height: 1.6; max-width: 80%; margin-inline: auto; }
+  
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 12px; text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: .8rem; color: var(--muted); margin-top: 6px; font-weight: 500; }
+  
+  .rules-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 32px; text-align: left;
+    box-shadow: var(--shadow-md);
+  }
+  .rules-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; margin-bottom: 18px; color: var(--text-heading); border-bottom: 1px solid var(--border); padding-bottom: 12px;}
+  .rule-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: .95rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5;
+  }
+  .rule-item:last-child { margin-bottom: 0; }
+  .rule-item .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 600;
+    transition: all .2s; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .btn-primary {
+    width: 100%; padding: 18px; border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff; font-size: 1.05rem; font-weight: 600;
+    box-shadow: var(--shadow-md);
+  }
+  .btn-primary:hover { background: var(--accent-hover); box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(1px); }
+  
+  .btn-exit {
+    background: #fff1f2; border: 1px solid #fecdd3;
+    color: var(--accent3); border-radius: 50px; padding: 8px 16px;
+    font-size: .85rem; font-weight: 600; transition: background .2s;
+  }
+  .btn-exit:hover { background: #ffe4e6; }
+  
+  .btn-next {
+    padding: 16px 32px; border-radius: var(--radius);
+    background: var(--text-heading);
+    color: #fff; font-size: 1rem; font-weight: 600;
+    box-shadow: var(--shadow-md); width: 100%;
+  }
+  .btn-next:hover:not(:disabled) { background: #000; box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .btn-next:disabled { opacity: .5; cursor: not-allowed; background: var(--muted); box-shadow: none; transform: none;}
+  .btn-next:not(:disabled):active { transform: translateY(1px); }
+  
+  .btn-restart {
+    padding: 16px 28px; border-radius: var(--radius);
+    background: var(--surface); border: 2px solid var(--border);
+    color: var(--text-heading); font-size: 1rem; font-weight: 600; width: 100%;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-restart:hover { background: var(--card2); border-color: #cbd5e1; }
+
+  /* QUIZ HEADER */
+  .quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .q-counter { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; font-weight: 700; color: var(--muted); }
+  .q-counter span { color: var(--accent); font-size: 1.2rem; }
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-track { height: 8px; background: var(--border); border-radius: 50px; overflow: hidden; }
+  .progress-fill {
+    height: 100%; border-radius: 50px;
+    background: var(--accent);
+    transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* TIMER */
+  .timer-wrap { display: flex; align-items: center; gap: 8px; }
+  .timer-ring { position: relative; width: 48px; height: 48px; }
+  .timer-ring svg { transform: rotate(-90deg); }
+  .timer-ring circle { fill: none; stroke-width: 4; stroke-linecap: round; }
+  .timer-bg { stroke: var(--border); }
+  .timer-arc { stroke: var(--accent); stroke-dasharray: 120; transition: stroke-dashoffset .9s linear, stroke .3s; }
+  .timer-num {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; font-weight: 700; color: var(--text-heading);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    border-radius: var(--radius); padding: 28px 24px; margin-bottom: 20px;
+    animation: fadeUp .35s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  .q-tag {
+    display: inline-block;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe; border-radius: 50px;
+    padding: 6px 14px; font-size: .75rem; font-weight: 600;
+    color: var(--accent); letter-spacing: .3px; margin-bottom: 16px;
+  }
+  .q-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.1rem, 2.8vw, 1.25rem); font-weight: 600; line-height: 1.5; color: var(--text-heading); }
+
+  /* OPTIONS */
+  .options-grid { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px 20px;
+    cursor: pointer; transition: all .2s ease; -webkit-tap-highlight-color: transparent; user-select: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .option:hover:not(.locked) { border-color: var(--accent); background: #f8fafc; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .option:active:not(.locked) { transform: translateY(0); }
+  .option-letter {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--card2); border: 1px solid var(--border);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .95rem; color: var(--muted);
+    transition: all .2s;
+  }
+  .option-text { font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--text); flex: 1; }
+  .option-icon { font-size: 1.2rem; opacity: 0; transition: opacity .2s; }
+  
+  .option.correct { border-color: var(--green-border); background: var(--green-bg); box-shadow: none; }
+  .option.correct .option-letter { background: var(--green); color: #fff; border-color: var(--green); }
+  .option.correct .option-text { color: #064e3b; font-weight: 600; }
+  .option.correct .option-icon { opacity: 1; }
+  
+  .option.wrong { border-color: var(--red-border); background: var(--red-bg); box-shadow: none; }
+  .option.wrong .option-letter { background: var(--red); color: #fff; border-color: var(--red); }
+  .option.wrong .option-text { color: #7f1d1d; font-weight: 600; }
+  .option.wrong .option-icon { opacity: 1; }
+  
+  .option.locked { cursor: default; }
+  .option.dimmed { opacity: .5; background: #f8fafc; border-color: #f1f5f9; box-shadow: none; }
+
+  /* FEEDBACK */
+  .feedback-toast {
+    border-radius: var(--radius-sm); padding: 16px 20px;
+    margin-bottom: 20px; font-size: .95rem; font-weight: 600;
+    display: none; align-items: center; gap: 12px;
+    animation: fadeUp .3s ease both; box-shadow: var(--shadow-sm);
+  }
+  .feedback-toast.show { display: flex; }
+  .feedback-toast.correct-toast { background: var(--green-bg); border: 1px solid var(--green-border); color: #065f46; }
+  .feedback-toast.wrong-toast { background: var(--red-bg); border: 1px solid var(--red-border); color: #991b1b; }
+
+  /* RESULT */
+  .result-hero { text-align: center; padding: 40px 0 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+  .result-trophy { font-size: 4.5rem; margin-bottom: 20px; animation: bounce 1s cubic-bezier(.36,.07,.19,.97) both; display: block; }
+  @keyframes bounce { 0%,100% { transform:translateY(0); } 30% { transform:translateY(-18px); } 60% { transform:translateY(-8px); } }
+  .result-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.8rem,5vw,2.5rem); font-weight: 800; margin-bottom: 12px; color: var(--text-heading); letter-spacing: -0.02em; }
+  .result-msg { color: var(--muted); font-size: 1rem; margin-bottom: 0; line-height: 1.6; max-width: 80%; margin-inline: auto; }
+  
+  .score-ring-wrap { display: flex; justify-content: center; margin-bottom: 32px; margin-top: -10px; }
+  .score-ring { position: relative; width: 180px; height: 180px; }
+  .score-ring svg { transform: rotate(-90deg); filter: drop-shadow(0 4px 6px rgba(79, 70, 229, 0.2)); }
+  .score-ring circle { fill: none; stroke-width: 14; stroke-linecap: round; }
+  .ring-bg { stroke: var(--border); }
+  .ring-fill { stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .3s; }
+  .score-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .score-pct {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--text-heading); letter-spacing: -0.03em;
+  }
+  .score-label { font-size: .85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  
+  .result-stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+  .r-stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 10px; text-align: center; box-shadow: var(--shadow-sm); }
+  .r-stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; font-weight: 800; }
+  .r-stat-num.green { color: var(--green); }
+  .r-stat-num.red { color: var(--red); }
+  .r-stat-num.blue { color: var(--accent); }
+  .r-stat-label { font-size: .8rem; font-weight: 500; color: var(--muted); margin-top: 6px; }
+
+  /* REVIEW */
+  .review-toggle {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 24px;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; font-weight: 600; font-size: 1rem; transition: all .2s; box-shadow: var(--shadow-sm);
+    color: var(--text-heading);
+  }
+  .review-toggle:hover { background: var(--card2); }
+  .review-body { display: none; margin-bottom: 40px; }
+  .review-body.open { display: block; }
+  .review-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+  .review-q { font-size: .95rem; font-weight: 500; color: var(--text-heading); margin-bottom: 12px; line-height: 1.5; }
+  .review-answers { font-size: .9rem; display: flex; flex-direction: column; gap: 8px; }
+  .review-your { color: #b91c1c; background: #fef2f2; padding: 10px 14px; border-radius: 8px; border: 1px solid #fee2e2; }
+  .review-correct { color: #047857; background: #ecfdf5; padding: 10px 14px; border-radius: 8px; border: 1px solid #d1fae5; }
+  .review-correct-badge { color: #047857; font-weight: 600; background: #ecfdf5; padding: 10px 14px; border-radius: 8px; border: 1px solid #d1fae5; display: inline-block; }
+
+  /* EXIT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px; max-width: 400px; width: 100%;
+    text-align: center; animation: fadeUp .3s ease both; box-shadow: var(--shadow-lg);
+  }
+  .modal-icon { font-size: 3rem; margin-bottom: 16px; background: #fef3c7; width: 80px; height: 80px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #d97706; margin-inline: auto; }
+  .modal-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; color: var(--text-heading); }
+  .modal-desc { color: var(--muted); font-size: .95rem; margin-bottom: 32px; line-height: 1.6; }
+  .modal-btns { display: flex; gap: 12px; }
+  .modal-btns .btn { flex: 1; border-radius: var(--radius-sm); padding: 14px; font-size: .95rem; box-shadow: none; }
+  .btn-danger { background: var(--red); color: #fff; font-weight: 600; border: none; }
+  .btn-danger:hover { background: #dc2626; }
+  .btn-cancel { background: var(--surface); border: 1px solid var(--border); color: var(--text-heading); font-weight: 600; }
+  .btn-cancel:hover { background: var(--card2); }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  @media(max-width:480px) {
+    .container { padding: 16px; }
+    .stat-num { font-size: 1.5rem; }
+    .stats-row { gap: 10px; }
+    .result-stats-grid { gap: 10px; }
+    .hero-title { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Exit Modal -->
+<div class="modal-overlay" id="exitModal">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Exit Quiz?</div>
+    <div class="modal-desc">Your progress will be lost. Are you sure you want to quit this session?</div>
+    <div class="modal-btns">
+      <button class="btn btn-cancel" onclick="closeExitModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="exitQuiz()">Yes, Exit</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WELCOME -->
+  <div class="screen active" id="screen-welcome">
+    <div class="topbar">
+      <div class="brand">🧠 ML Quiz</div>
+      <div class="college">Vidyabharti Trust College<br>BCA Sem 4</div>
+    </div>
+    <div class="welcome-hero">
+      <div class="hero-badge">📚 Introduction to Machine Learning</div>
+      <h1 class="hero-title">Test Your ML<br>Knowledge</h1>
+      <p class="hero-sub">A comprehensive quiz covering AI, ML algorithms,<br>evaluation metrics &amp; Python libraries.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">100</div><div class="stat-label">Questions</div></div>
+      <div class="stat-card"><div class="stat-num">30s</div><div class="stat-label">Per Q</div></div>
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Options</div></div>
+    </div>
+    <div class="rules-card">
+      <h3>📋 Quiz Rules</h3>
+      <div class="rule-item"><span class="icon">🔀</span><span>Questions &amp; options are shuffled randomly every attempt</span></div>
+      <div class="rule-item"><span class="icon">⏱️</span><span>30 seconds per question — timer resets each question</span></div>
+      <div class="rule-item"><span class="icon">🔒</span><span>Once an option is selected, it cannot be changed</span></div>
+      <div class="rule-item"><span class="icon">🚫</span><span>No going back to previous questions</span></div>
+      <div class="rule-item"><span class="icon">🏆</span><span>Score 90%+ for Excellent | 70%+ for Good</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 Start Quiz</button>
+    <br><br>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="topbar">
+      <div class="brand">🧠 ML Quiz</div>
+      <button class="btn btn-exit" onclick="openExitModal()">✕ Exit</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="quiz-header">
+      <div class="q-counter">Q <span id="qNum">1</span> <span style="color:var(--muted);font-size:.85rem">/ 100</span></div>
+      <div class="timer-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 46 46" width="46" height="46">
+            <circle class="timer-bg" cx="23" cy="23" r="19"/>
+            <circle class="timer-arc" id="timerArc" cx="23" cy="23" r="19"/>
+          </svg>
+          <div class="timer-num" id="timerNum">30</div>
+        </div>
+      </div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-tag" id="qTag">Question 1</div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="feedback-toast" id="feedbackToast">
+      <span id="feedbackIcon"></span>
+      <span id="feedbackMsg"></span>
+    </div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <br>
+    <button class="btn btn-next" id="btnNext" disabled onclick="nextQuestion()">Next Question →</button>
+    <br><br>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="topbar">
+      <div class="brand">🧠 ML Quiz</div>
+      <button class="btn btn-exit" onclick="goHome()">✕ Home</button>
+    </div>
+    <div class="result-hero">
+      <span class="result-trophy" id="resultTrophy">🏆</span>
+      <h2 class="result-title" id="resultTitle">Excellent!</h2>
+      <p class="result-msg" id="resultMsg"></p>
+    </div>
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 160 160" width="160" height="160">
+          <circle class="ring-bg" cx="80" cy="80" r="70"/>
+          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70" stroke="url(#ringGrad)"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f46e5"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="score-center">
+          <div class="score-pct" id="scorePct">0%</div>
+          <div class="score-label">Score</div>
+        </div>
+      </div>
+    </div>
+    <div class="result-stats-grid">
+      <div class="r-stat"><div class="r-stat-num green" id="rCorrect">0</div><div class="r-stat-label">✅ Correct</div></div>
+      <div class="r-stat"><div class="r-stat-num red" id="rWrong">0</div><div class="r-stat-label">❌ Wrong</div></div>
+      <div class="r-stat"><div class="r-stat-num blue" id="rSkipped">0</div><div class="r-stat-label">⏭ Skipped</div></div>
+    </div>
+    <button class="btn btn-restart" onclick="startQuiz()">🔄 Retake Quiz</button>
+    <br><br>
+    <div class="review-toggle" onclick="toggleReview()">
+      <span>📖 Review Answers</span>
+      <span id="reviewArrow">▼</span>
+    </div>
+    <div class="review-body" id="reviewBody"></div>
+    <br>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {q:"Which field aims to create systems that can perform tasks requiring human intelligence?",opts:["Data Science","Artificial Intelligence","Web Development","Networking"],ans:1},
+  {q:"Machine Learning is a ______ of Artificial Intelligence.",opts:["Super-set","Subset","Synonym","Competitor"],ans:1},
+  {q:"What type of AI is designed to perform a single task like facial recognition?",opts:["General AI","Super AI","Narrow AI","Universal AI"],ans:2},
+  {q:'In Machine Learning, "Features" refer to:',opts:["The final output","Independent variables/Input columns","The error rate","The hardware used"],ans:1},
+  {q:"Which of these is NOT a key domain of AI?",opts:["NLP","Computer Vision","Database Management","Robotics"],ans:2},
+  {q:'"Learning from labeled data" is called:',opts:["Unsupervised Learning","Reinforcement Learning","Supervised Learning","Evolutionary Learning"],ans:2},
+  {q:"Identify the Unsupervised Learning task:",opts:["Regression","Classification","Clustering","Prediction"],ans:2},
+  {q:"In the linear equation y = mx + c, what does m represent?",opts:["Intercept","Slope","Error","Dependent variable"],ans:1},
+  {q:"Which metric is most sensitive to outliers?",opts:["MAE","MSE","R-squared","Accuracy"],ans:1},
+  {q:"A model that performs well on training data but poorly on test data is:",opts:["Underfitting","Overfitting","Robust","Balanced"],ans:1},
+  {q:"Which of the following is a challenge in ML?",opts:["Data Quality","Overfitting","Lack of data","All of the above"],ans:3},
+  {q:"In the ML Lifecycle, what comes after Data Collection?",opts:["Deployment","Data Preparation","Model Training","Testing"],ans:1},
+  {q:"Which technique teaches machines to recognize objects in images?",opts:["NLP","Computer Vision","Regression","Clustering"],ans:1},
+  {q:'What is "Batch Learning"?',opts:["Learning on the fly","Learning from a fixed set of data at once","Real-time learning","None"],ans:1},
+  {q:"Scikit-learn is a library used for which programming language?",opts:["Java","C++","Python","R"],ans:2},
+  {q:"Which of these is a Regression task?",opts:["Predicting email spam","Predicting stock prices","Grouping customers","Identifying faces"],ans:1},
+  {q:'What is the goal of "General AI"?',opts:["Perform one task","Mimic human cognitive abilities across all domains","Filter spam","Play chess"],ans:1},
+  {q:"Data Science is a combination of:",opts:["Math, Statistics, and Domain Expertise","Hardware and Networking","HTML and CSS","Logic and Philosophy"],ans:0},
+  {q:'Which algorithm uses a "Tree" structure to reach a prediction?',opts:["Linear Regression","Decision Tree","K-Means","PCA"],ans:1},
+  {q:"Multiple Linear Regression has:",opts:["One input, one output","Multiple inputs, one output","One input, multiple outputs","No inputs"],ans:1},
+  {q:"What does NLP stand for?",opts:["Native Logical Processing","Natural Language Processing","Nominal Linear Programming","Network Link Protocol"],ans:1},
+  {q:"Which error metric is the average of the absolute differences?",opts:["MSE","RMSE","MAE","R2"],ans:2},
+  {q:"If a model is too simple to learn the underlying pattern, it is:",opts:["Overfitting","Underfitting","Accurate","Complex"],ans:1},
+  {q:'"Online Learning" is also known as:',opts:["Incremental Learning","Offline Learning","Batch Learning","Static Learning"],ans:0},
+  {q:'Which is a "Label" in a dataset for predicting fruit types?',opts:["Weight","Color","Fruit Name","Size"],ans:2},
+  {q:"Random Forest is an example of:",opts:["Simple Model","Ensemble Learning","Unsupervised Learning","Reinforcement Learning"],ans:1},
+  {q:"In y = b0 + b1*x, b0 is the:",opts:["Slope","Dependent variable","Y-intercept","Error"],ans:2},
+  {q:"Which domain handles voice assistants like Alexa?",opts:["Computer Vision","NLP","Robotics","Data Mining"],ans:1},
+  {q:"What is the output of a Regression model?",opts:["A Category","A Continuous Value","A Probability only","A Binary digit"],ans:1},
+  {q:"Which stage involves putting the model into production?",opts:["Evaluation","Feature Engineering","Deployment","Cleaning"],ans:2},
+  {q:"Deep Learning is a subset of:",opts:["Data Science","Machine Learning","Web Tech","Networking"],ans:1},
+  {q:"Which dataset is used for regression in sklearn?",opts:["Iris","MNIST","California Housing","Wine"],ans:2},
+  {q:'What is "Inference" in ML?',opts:["Training","Cleaning","Predicting new data","Collecting data"],ans:2},
+  {q:"Which is an example of Reinforcement Learning?",opts:["A robot learning to walk","Sorting emails","Predicting weather","Clustering news"],ans:0},
+  {q:"If R-squared is 1.0, it means:",opts:["The model is perfect","The model is useless","High error","None"],ans:0},
+  {q:"A Decision Tree split is based on:",opts:["Information Gain","Slope","Intercept","Mean"],ans:0},
+  {q:"Which library handles DataFrames in Python?",opts:["Matplotlib","Pandas","Scikit-learn","NumPy"],ans:1},
+  {q:'"Model-based learning" uses:',opts:["Examples to compare","A mathematical model","No data","Fixed rules"],ans:1},
+  {q:"Instance-based learning is also called:",opts:["Eager learning","Lazy learning","Active learning","Deep learning"],ans:1},
+  {q:"Which is NOT a Regression algorithm?",opts:["Linear Regression","Random Forest Regressor","K-Means","Decision Tree Regressor"],ans:2},
+  {q:"RMSE stands for:",opts:["Real Mean Square Error","Root Mean Squared Error","Random Mean Square Error","Rate of Mean Square Error"],ans:1},
+  {q:"Which is a sub-field of Computer Vision?",opts:["Sentiment Analysis","Object Detection","Text Summarization","Speech to Text"],ans:1},
+  {q:"A dataset used to build the model is called:",opts:["Test Set","Training Set","Validation Set","Raw Data"],ans:1},
+  {q:'What happens in the "Evaluation" phase?',opts:["Model is built","Data is collected","Performance metrics are checked","Features are selected"],ans:2},
+  {q:"Which algorithm is best for non-linear data?",opts:["Simple Linear Regression","Decision Tree","Both","None"],ans:1},
+  {q:'"Features" are usually represented as:',opts:["y","x","e","m"],ans:1},
+  {q:"AI systems that learn from experience are:",opts:["Expert Systems","Machine Learning","Traditional Software","Calculators"],ans:1},
+  {q:"In Scikit-learn, .fit() is used for:",opts:["Predicting","Training","Loading data","Visualizing"],ans:1},
+  {q:'The "forest" in Random Forest refers to:',opts:["Linear Models","Decision Trees","Clusters","Neurons"],ans:1},
+  {q:"Key difference between Regression and Classification?",opts:["Regression predicts numbers; Classification predicts labels","Regression is unsupervised","Classification is for large data","No difference"],ans:0},
+  {q:"Which AI technique is used for Autonomous Cars?",opts:["NLP","Computer Vision","Both","None"],ans:1},
+  {q:"What is the main drawback of Decision Trees?",opts:["Slow","Overfitting","Cannot handle numbers","Too simple"],ans:1},
+  {q:"Which metric gives error in same units as target?",opts:["MSE","RMSE","R2","Gini"],ans:1},
+  {q:"Data Cleaning involves:",opts:["Removing duplicates","Handling missing values","Correcting errors","All"],ans:3},
+  {q:"Which is a structured dataset?",opts:["Images","SQL Table","Audio","Text"],ans:1},
+  {q:"In Supervised Learning, we have:",opts:["Only Inputs","Only Labels","Both","Neither"],ans:2},
+  {q:"y = b0 + b1*x1 + b2*x2 represents:",opts:["Simple Regression","Multiple Regression","Logistic","Clustering"],ans:1},
+  {q:'What is a "Hyperparameter"?',opts:["The output","Parameters set before training","Data labels","Error rate"],ans:1},
+  {q:'Which is an "Advance AI Technique"?',opts:["Sorting","Deep Learning","Binary Search","If-else"],ans:1},
+  {q:'The "Mean" in MSE refers to:',opts:["Median","Average","Mode","Maximum"],ans:1},
+  {q:"Which library provides train_test_split?",opts:["Pandas","Scikit-learn","Seaborn","NumPy"],ans:1},
+  {q:'"Learning" in ML means:',opts:["Copying data","Finding patterns to improve","Memorizing","Hard-coding"],ans:1},
+  {q:'Which AI is used in "AlphaGo"?',opts:["Supervised","Reinforcement Learning","Unsupervised","Regression"],ans:1},
+  {q:"Underfitting happens when:",opts:["Model is complex","Model is too simple","Data is too much","Time is long"],ans:1},
+  {q:'Which is a "Feature" for student grades?',opts:["Study Hours","Student ID","Name","Final Grade"],ans:0},
+  {q:"The X-axis in a Regression plot is usually:",opts:["Predicted value","Independent Variable","Dependent Variable","Error"],ans:1},
+  {q:"LinearRegression() is in which module?",opts:["sklearn.cluster","sklearn.linear_model","sklearn.tree","sklearn.ensemble"],ans:1},
+  {q:"A dataset with 10 cols (including label) has how many features?",opts:["10","1","9","100"],ans:2},
+  {q:'Which algorithm is an "Ensemble" of trees?',opts:["Decision Tree","Random Forest","Linear Regression","SVM"],ans:1},
+  {q:'What does "Label" represent?',opts:["Question","Answer/Target","Error","Metadata"],ans:1},
+  {q:"R-squared score is also known as:",opts:["Correlation","Coefficient of Determination","Variance","SD"],ans:1},
+  {q:'Which domain deals with "Sentiment Analysis"?',opts:["Computer Vision","Robotics","NLP","Expert Systems"],ans:2},
+  {q:'"Standard Scaler" is used for:',opts:["Engineering","Feature Scaling","Deployment","Collection"],ans:1},
+  {q:"Which is NOT part of the ML Lifecycle?",opts:["Understanding","Preparation","Code Compilation","Evaluation"],ans:2},
+  {q:'What is the "Target Variable"?',opts:["Feature","Label/Output","Missing value","Constant"],ans:1},
+  {q:"Decision Trees are useful because they are:",opts:["Interpretable","Fast","Small","Unsupervised"],ans:0},
+  {q:"Overfitting can be reduced by:",opts:["Adding more data","More complexity","Removing data","None"],ans:0},
+  {q:'Which is a "Scalar" value?',opts:["Dataset","Error value","Feature Matrix","Array"],ans:1},
+  {q:"df.head() is used to:",opts:["Train data","View first 5 rows","Delete data","Plot"],ans:1},
+  {q:'Which learning is "self-teaching" via trial and error?',opts:["Supervised","Reinforcement","Batch","Online"],ans:1},
+  {q:'Which is a characteristic of "Big Data"?',opts:["Volume","Variety","Velocity","All"],ans:3},
+  {q:"In model.fit(X_train, y_train), X_train is:",opts:["Labels","Features","Predictions","Test data"],ans:1},
+  {q:'A "Forest" reduces:',opts:["Speed","Accuracy","Variance/Overfitting","Memory"],ans:2},
+  {q:"Which metric is least affected by outliers?",opts:["MSE","RMSE","MAE","None"],ans:2},
+  {q:'"Weak AI" is another name for:',opts:["General AI","Narrow AI","Super AI","Human AI"],ans:1},
+  {q:"Computer Vision application:",opts:["Translation","Self-driving cars","Chatbots","Stock prediction"],ans:1},
+  {q:'"Feature Selection" happens during:',opts:["Collection","Data Preparation","Deployment","Evaluation"],ans:1},
+  {q:"Simple Linear Regression uses how many independent variables?",opts:["One","Two","Many","Zero"],ans:0},
+  {q:"Primary library for plotting?",opts:["Pandas","Matplotlib","Scikit-learn","NumPy"],ans:1},
+  {q:"Square root of average squared errors is:",opts:["MAE","RMSE","R2","MSE"],ans:1},
+  {q:'What is the purpose of a "Validation Set"?',opts:["Training","Tuning hyperparameters","Production","Collection"],ans:1},
+  {q:'Example of an "Instance-based" algorithm?',opts:["Linear Regression","k-Nearest Neighbors","Decision Tree","Random Forest"],ans:1},
+  {q:"Function to convert text labels to numbers?",opts:["LabelEncoder","LinearRegression","Split","Plot"],ans:0},
+  {q:'What does "depth" of a Tree represent?',opts:["Rows","Longest path to leaf","Features","Accuracy"],ans:1},
+  {q:"Which technique checks model on different splits?",opts:["Cleaning","Cross-Validation","Normalization","Deployment"],ans:1},
+  {q:'A "Residual" is:',opts:["Feature difference","Time difference","Actual - Predicted","Slope - Intercept"],ans:2},
+  {q:'Which is "Super AI"?',opts:["ChatGPT","Self-driving","Surpasses human intelligence","Google"],ans:2},
+  {q:"Scaling to mean 0 and SD 1 is:",opts:["Standardization","Minimization","Categorization","Generalization"],ans:0},
+  {q:"Library for multi-dimensional arrays?",opts:["Pandas","Matplotlib","NumPy","Scipy"],ans:2},
+  {q:"Which step ensures business requirements are met?",opts:["Collection","Evaluation","Scaling","Training"],ans:1}
+];
+
+let shuffled=[],current=0,score=0,wrong=0,skipped=0;
+let timerInterval=null,timeLeft=30,answered=false,results=[];
+const LETTERS=['A','B','C','D'];
+const CIRC=2*Math.PI*19;
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function prepareQuestions(){
+  shuffled=shuffle(QUESTIONS).map(q=>{
+    const idx=shuffle([0,1,2,3]);
+    const opts=idx.map(i=>q.opts[i]);
+    return{q:q.q,opts,ans:idx.indexOf(q.ans)};
+  });
+  results=[];
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  prepareQuestions();
+  current=0;score=0;wrong=0;skipped=0;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=shuffled[current];
+  document.getElementById('progressFill').style.width=(current/100*100)+'%';
+  document.getElementById('qNum').textContent=current+1;
+  document.getElementById('qTag').textContent=`Question ${current+1} of 100`;
+  document.getElementById('qText').textContent=q.q;
+  const grid=document.getElementById('optionsGrid');
+  grid.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const d=document.createElement('div');
+    d.className='option';
+    d.innerHTML=`<div class="option-letter">${LETTERS[i]}</div><div class="option-text">${opt}</div><div class="option-icon" id="icon-${i}"></div>`;
+    d.onclick=()=>selectOption(i);
+    grid.appendChild(d);
+  });
+  const fb=document.getElementById('feedbackToast');
+  fb.className='feedback-toast';fb.style.display='none';
+  const card=document.getElementById('qCard');
+  card.style.animation='none';card.offsetHeight;card.style.animation='';
+  document.getElementById('btnNext').disabled=true;
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);timeLeft=30;updateTimerUI();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerUI();if(timeLeft<=0){clearInterval(timerInterval);autoSkip();}},1000);
+}
+
+function updateTimerUI(){
+  document.getElementById('timerNum').textContent=timeLeft;
+  const arc=document.getElementById('timerArc');
+  arc.style.strokeDashoffset=CIRC*(1-timeLeft/30);
+  arc.style.stroke=timeLeft>10?'var(--accent2)':(timeLeft>5?'var(--gold)':'var(--accent3)');
+}
+
+function autoSkip(){
+  if(answered)return;
+  answered=true;skipped++;
+  results.push({q:shuffled[current].q,opts:shuffled[current].opts,ans:shuffled[current].ans,chosen:-1,correct:false});
+  showFeedback(false,true);lockOptions(-1);
+  document.getElementById('btnNext').disabled=false;
+}
+
+function selectOption(chosen){
+  if(answered)return;
+  answered=true;clearInterval(timerInterval);
+  const q=shuffled[current];
+  const ok=chosen===q.ans;
+  if(ok)score++;else wrong++;
+  results.push({q:q.q,opts:q.opts,ans:q.ans,chosen,correct:ok});
+  lockOptions(chosen);showFeedback(ok,false);
+  document.getElementById('btnNext').disabled=false;
+}
+
+function lockOptions(chosen){
+  const q=shuffled[current];
+  document.querySelectorAll('.option').forEach((el,i)=>{
+    el.classList.add('locked');
+    if(i===q.ans){el.classList.add('correct');el.querySelector('.option-icon').textContent='✅';}
+    else if(i===chosen&&chosen!==q.ans){el.classList.add('wrong');el.querySelector('.option-icon').textContent='❌';}
+    else if(i!==q.ans){el.classList.add('dimmed');}
+  });
+}
+
+function showFeedback(correct,skip){
+  const fb=document.getElementById('feedbackToast');
+  const ok=['Excellent! 🏆','Correct! 🎯','Well done! ✅','Perfect! 💯','Great job! 🔥'];
+  const bad=['Incorrect! ❌','Wrong answer! 💪','Better luck! 🤔','Keep trying! 💪','Study more! 📚'];
+  const sk=['⏱️ Time\'s up! Moving on...','⏱️ Skipped due to timeout!'];
+  fb.className='feedback-toast show '+(correct?'correct-toast':'wrong-toast');
+  fb.style.display='flex';
+  document.getElementById('feedbackIcon').textContent=skip?'⏱️':(correct?'🎯':'❌');
+  document.getElementById('feedbackMsg').textContent=skip?sk[Math.floor(Math.random()*sk.length)]:(correct?ok[Math.floor(Math.random()*ok.length)]:bad[Math.floor(Math.random()*bad.length)]);
+}
+
+function nextQuestion(){
+  current++;
+  if(current>=100){showResults();return;}
+  renderQuestion();window.scrollTo(0,0);
+}
+
+function showResults(){
+  clearInterval(timerInterval);
+  showScreen('screen-result');
+  const pct=Math.round((score/100)*100);
+  document.getElementById('scorePct').textContent=pct+'%';
+  document.getElementById('rCorrect').textContent=score;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkipped').textContent=skipped;
+  const rf=document.getElementById('ringFill');
+  const circ=2*Math.PI*70;
+  rf.style.strokeDasharray=circ;rf.style.strokeDashoffset=circ;
+  setTimeout(()=>{rf.style.strokeDashoffset=circ*(1-pct/100);},100);
+  let trophy,title,msg;
+  if(pct>=90){trophy='🏆';title='Excellent!';msg=`Outstanding! You scored ${pct}% — You have a strong grasp of Machine Learning. Keep it up! 🔥`;}
+  else if(pct>=70){trophy='👍';title='Great Job!';msg=`You scored ${pct}% — Good understanding! Review what you missed and you'll ace it next time! 💪`;}
+  else{trophy='📚';title='Keep Practicing!';msg=`You scored ${pct}% — Don't give up! Review your ML notes on algorithms, metrics & supervised learning. You've got this! 💪`;}
+  document.getElementById('resultTrophy').textContent=trophy;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultMsg').textContent=msg;
+  buildReview();
+}
+
+function buildReview(){
+  const body=document.getElementById('reviewBody');body.innerHTML='';
+  results.forEach((r,i)=>{
+    const item=document.createElement('div');item.className='review-item';
+    const yourText=r.chosen===-1?'⏱️ Time expired (skipped)':`Your answer: ${LETTERS[r.chosen]}. ${r.opts[r.chosen]}`;
+    item.innerHTML=`<div class="review-q"><strong>Q${i+1}.</strong> ${r.q}</div><div class="review-answers">${r.correct?'<div class="review-correct-badge">✅ Correct!</div>':`<div class="review-your">❌ ${yourText}</div><div class="review-correct">✅ Correct: ${LETTERS[r.ans]}. ${r.opts[r.ans]}</div>`}</div>`;
+    body.appendChild(item);
+  });
+}
+
+function toggleReview(){
+  const b=document.getElementById('reviewBody'),a=document.getElementById('reviewArrow');
+  b.classList.toggle('open');a.textContent=b.classList.contains('open')?'▲':'▼';
+}
+
+function openExitModal(){document.getElementById('exitModal').classList.add('open');}
+function closeExitModal(){document.getElementById('exitModal').classList.remove('open');}
+function exitQuiz(){clearInterval(timerInterval);closeExitModal();showScreen('screen-welcome');}
+function goHome(){showScreen('screen-welcome');}
+</script>
+</body>
+</html>
